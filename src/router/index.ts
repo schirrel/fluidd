@@ -22,6 +22,11 @@ const routes: Array<RouteConfig> = [
     }
   },
   {
+    path: '/mobile',
+    name: 'mobile',
+    component: () => import('@/views/Mobile.vue')
+  },
+  {
     path: '/console',
     name: 'console',
     component: () => import('@/views/Console.vue'),

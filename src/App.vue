@@ -3,8 +3,14 @@
     class="fluidd"
     :class="{ 'no-pointer-events': dragState }"
   >
-    <app-tools-drawer v-model="toolsdrawer" />
-    <app-nav-drawer v-model="navdrawer" />
+    <app-tools-drawer
+      v-if="!isMobilePage"
+      v-model="toolsdrawer"
+    />
+    <app-nav-drawer
+      v-if="!isMobilePage"
+      v-model="navdrawer"
+    />
 
     <inline-svg
       v-if="showBackgroundLogo && !isMobileViewport"
@@ -13,6 +19,7 @@
     />
 
     <app-bar
+      v-if="!isMobilePage"
       @toolsdrawer="handleToolsDrawerChange"
       @navdrawer="handleNavDrawerChange"
     />
@@ -211,6 +218,10 @@ export default class App extends Mixins(StateMixin, FilesMixin, BrowserMixin) {
 
   get fileDropRoot() {
     return this.$route.meta?.fileDropRoot
+  }
+
+  get isMobilePage() {
+    return this.$route.name === 'mobile'
   }
 
   get progress(): number {

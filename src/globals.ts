@@ -207,7 +207,8 @@ import {
   mdiArrowUpBold,
   mdiDockTop,
   mdiDockBottom,
-  mdiTagMultipleOutline
+  mdiTagMultipleOutline,
+  mdiRadiator
 } from '@mdi/js'
 
 import {
@@ -491,6 +492,7 @@ export const Icons = Object.freeze({
   printer3dNozzle: mdiPrinter3dNozzleOutline,
   printer3dNozzleAlert: mdiPrinter3dNozzleAlertOutline,
   bedMesh: mdiViewGridOutline,
+  bedHeader: mdiRadiator,
   host: mdiDesktopTower,
   history: mdiHistory,
   filter: mdiFilterOutline,
