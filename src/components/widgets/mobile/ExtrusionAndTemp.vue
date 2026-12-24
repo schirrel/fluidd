@@ -43,10 +43,9 @@
                     >
                       <span class="text-h4">{{ item.formated }}</span>
                     </v-col>
-                    <v-col cols="2">
+                    <v-col cols="2" align-self="center" justify="center">
                       <span
                         v-if="item.target && notOnTarget(item)"
-                        class="text-h5"
                       >
                         <v-icon
                           x-small
@@ -169,7 +168,7 @@ export default class ExtrusionAndTemp extends Mixins(StateMixin, ToolheadMixin) 
       ...this.$store.getters['printer/getOutputs'](['fan']),
       ...this.$store.getters['printer/getOutputs'](['temperature_fan']),
       ...this.$store.getters['printer/getOutputs'](['controller_fan']),
-      ...this.$store.getters['printer/getOutputs'](['heater_fan'])
+      // ...this.$store.getters['printer/getOutputs'](['heater_fan'])
     ]
   }
 
@@ -274,12 +273,15 @@ export default class ExtrusionAndTemp extends Mixins(StateMixin, ToolheadMixin) 
   }
 
   setFanTargetTemp(fan: string, target: number) {
-    this.sendGcode(
-      `SET_TEMPERATURE_FAN_TARGET TEMPERATURE_FAN=${encodeGcodeParamValue(fan)} TARGET=${target}`
-    )
+    target = Math.ceil(target * 2.55)
+    this.sendGcode(`M106 S${target}`, `${this.$waits.onSetFanSpeed}${fan}`)
   }
-  updateValue(type: string, targetValue: string) {
-    consola.log(type, targetValue)
+  updateValue(item: Item, targetValue: string) {
+    if (item.isTemperature) {
+      this.setHeaterTargetTemp(item.name, Number(targetValue))
+      return;
+    }
+    this.setFanTargetTemp(item.name, Number(targetValue))
   }
   notOnTarget(item: Item) {
     const target = item.target ?? 0
